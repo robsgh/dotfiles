@@ -1,6 +1,0 @@
-#!/bin/bash
-
-# Desktop:summary=Launch the Desktop wifi controls (provided by the Impala TUI).
-
-rfkill unblock wifi
-rob-launch-or-focus-tui impala

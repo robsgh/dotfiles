@@ -1,6 +1,0 @@
-#!/bin/bash
-
-# Desktop:summary=Wrapper for swayosd-client that targets the currently focused monitor.
-# Desktop:args=<swayosd-client-args...>
-
-exec swayosd-client --monitor "$(rob-monitor-focused)" "$@"

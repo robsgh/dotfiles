@@ -1,9 +1,0 @@
-#!/bin/bash
-
-# Desktop:summary=Wake displays and restore brightness after idle
-# Desktop:group=system
-# Desktop:name=wake
-# Desktop:examples=Desktop system wake
-
-rob-brightness on
-rob-keyboard-brightness restore
