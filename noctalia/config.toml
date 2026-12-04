@@ -5,7 +5,7 @@ ui_scale = 1.0
 start = [ "launcher", "workspaces" ]
 center = [ "clock", "caffeine" ]
 end = [ "tray", "bluetooth", "network", "volume", "cpu", "battery" ]
-thickness = 26
+thickness = 20
 scale = 1.0
 padding = 8
 widget_spacing = 6
@@ -34,7 +34,7 @@ settings_show_advanced = true
     [shell.launcher]
     compact = true
     search_position = "top"
-    width = 644
+    width = 220
 
     [shell.panel]
     open_near_click_control_center = true
@@ -142,7 +142,7 @@ capsule = false
 show_labels = true
 
 [notification]
-width = 420
+width = 160
 offset_x = 20
 offset_y = 20
 border = true
