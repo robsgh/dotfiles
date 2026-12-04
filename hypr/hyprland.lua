@@ -16,19 +16,18 @@ require("tiling")
 require("apps.browser")
 require("apps.discord")
 require("apps.hyprshot")
-require("apps.moonlight")
 require("apps.pip")
 require("apps.qemu")
 require("apps.rvu")
 require("apps.signal")
 require("apps.steam")
 require("apps.system")
-require("apps.telegram")
 require("apps.terminals")
-require("apps.typora")
 require("apps.voxel-automation")
 require("apps.walker")
-require("apps.webcam-overlay")
+
+-- Apply CachyOS rules last so they take precedence for overlapping effects.
+require("cachyos-windows")
 
 hl.config({
     cursor = {

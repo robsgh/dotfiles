@@ -1,0 +1,157 @@
+[accessibility]
+ui_scale = 1.0
+
+[bar.default]
+start = [ "launcher", "workspaces" ]
+center = [ "clock", "caffeine" ]
+end = [ "tray", "bluetooth", "network", "volume", "cpu", "battery" ]
+thickness = 26
+scale = 1.0
+padding = 8
+widget_spacing = 6
+margin_edge = 0
+margin_ends = 0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+shadow = false
+background_opacity = 1.0
+
+[shell]
+font_family = "SauceCodePro Nerd Font"
+corner_radius_scale = 0.25
+clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.greeter_sync]
+    auto_sync = false
+
+    [shell.launcher]
+    compact = true
+    search_position = "top"
+    width = 644
+
+    [shell.panel]
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.screenshot]
+    copy_to_clipboard = false
+    pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+    pipe_to_command = true
+    save_to_file = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[system.monitor]
+gpu_poll_seconds = 2
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "rob"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty" ]
+
+[widget.clock]
+color = "on_surface"
+format = "{:%Y-%m-%d %I:%M %p}"
+
+[widget.launcher]
+color = "on_surface"
+
+[widget.media]
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+[widget.network]
+color = "on_surface"
+
+[widget.notifications]
+color = "on_surface"
+
+[widget.session]
+color = "error"
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.temp]
+show_value = false
+
+[widget.sysmon_2]
+glyph = "gpu-usage"
+show_value = false
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.sysmon_3]
+glyph = "cpu-2"
+stat = "ram_used"
+type = "sysmon"
+
+[widget.tray]
+capsule = false
+
+[widget.volume]
+color = "on_surface"
+
+[widget.workspaces]
+capsule = false
+show_labels = true
+
+[notification]
+width = 420
+offset_x = 20
+offset_y = 20
+border = true
+border_color = "primary"
+border_width = 2.0
+background_opacity = 0.97
+
+[osd]
+border = true
+border_color = "outline_variant"
+border_width = 2.0
+background_opacity = 0.97

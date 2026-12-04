@@ -9,7 +9,7 @@ choice=$(
     "No audio" \
     "Desktop audio" \
     "Desktop and microphone audio" |
-    rob-launcher --dmenu --width 360 --minheight 1 --maxheight 200 -p "Screen record"
+    noctalia dmenu -p "Screen record"
 )
 
 case "$choice" in

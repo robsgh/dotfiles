@@ -1,5 +1,5 @@
 hl.window_rule({
-    match = { class = "(Alacritty|kitty|com.mitchellh.ghostty|foot)" },
+    match = { class = "(kitty|com.mitchellh.ghostty)" },
     tag = "+terminal",
 })
 hl.window_rule({ match = { tag = "terminal" }, tag = "-default-opacity" })

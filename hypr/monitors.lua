@@ -29,6 +29,15 @@ hl.monitor({
 	scale = "auto",
 })
 
+-- Keep the numbered workspaces on their respective displays.
+for workspace = 1, 10 do
+    hl.workspace_rule({
+        workspace = tostring(workspace),
+        monitor = workspace <= 4 and "DP-1" or "DP-2",
+        default = workspace == 1 or workspace == 5,
+    })
+end
+
 -- Examples:
 -- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.666667 })
 -- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
