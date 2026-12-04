@@ -159,7 +159,6 @@ return {
         pyrefly = {},
         ruff = {},
         rust_analyzer = {},
-        shfmt = {},
         zls = {
           settings = {
             enable_ast_check_diagnostics = true,
@@ -171,22 +170,18 @@ return {
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
+        'shfmt', -- Shell formatter, not a language server
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
+      vim.lsp.config('*', { capabilities = capabilities })
+      for server_name, server in pairs(servers) do
+        vim.lsp.config(server_name, server)
+      end
+
       require('mason-lspconfig').setup {
         ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
-        automatic_installation = false,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for ts_ls)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
+        automatic_enable = true,
       }
     end,
   },
@@ -225,7 +220,7 @@ return {
         lua = { 'stylua' },
         python = { 'ruff' },
         rust = { 'rustfmt', lsp_format = 'fallback' },
-        zig = { 'zig fmt', lsp_format = 'fallback' },
+        zig = { 'zigfmt', lsp_format = 'fallback' },
       },
     },
   },
@@ -244,7 +239,8 @@ return {
           if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
             return
           end
-          return 'make install_jsregexp'
+          -- Unlink the old library so rebuilding cannot overwrite a loaded mapping.
+          return 'rm -f deps/luasnip-jsregexp.so && make install_jsregexp'
         end)(),
         dependencies = {},
         opts = {},

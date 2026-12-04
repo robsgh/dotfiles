@@ -78,7 +78,8 @@
     "tooltip-format-ethernet": "Connected",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
-    "spacing": 1
+    "spacing": 1,
+    "on-click": "rob-wifi"
   },
   "battery": {
     "format": "{capacity}% {icon}",

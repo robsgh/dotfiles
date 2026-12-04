@@ -7,11 +7,11 @@ return {
       icons = {
         mappings = true,
         keys = {},
-        spec = {
-          { '<leader>s', group = '[S]earch' },
-          { '<leader>u', group = '[U]I' },
-          { '<leader>c', group = '[C]ode' },
-        },
+      },
+      spec = {
+        { '<leader>s', group = '[S]earch' },
+        { '<leader>u', group = '[U]I' },
+        { '<leader>c', group = '[C]ode' },
       },
     },
   },

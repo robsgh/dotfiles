@@ -4,7 +4,7 @@
 # ===== PATH & Cargo =====
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
-export PATH="$PATH:$HOME/.local/bin/"
+export PATH="$PATH:$HOME/.local/bin/:$HOME/.node/bin"
 
 # ===== History =====
 HISTFILE=~/.bash_history
@@ -77,7 +77,8 @@ alias egrep="grep -E "
 if command -v eza &>/dev/null; then
   alias ls="eza -h "
   alias ll="ls -al --icons=auto "
-  alias lt="ll --tree "
+  alias lt="ls -l --icons=auto --tree "
+  alias lta="ll --tree "
 else
   alias ls="ls -h --color=auto "
   alias ll="la -l "
