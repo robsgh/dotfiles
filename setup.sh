@@ -34,5 +34,5 @@ link_maybe_backup bashrc ~/.bashrc
 link_maybe_backup tmux ~/.config/tmux
 link_maybe_backup noctalia ~/.config/noctalia
 link_maybe_backup hypr ~/.config/hypr
-#link_maybe_backup uwsm ~/.config/uwsm
+link_maybe_backup uwsm ~/.config/uwsm
 link_bin_scripts

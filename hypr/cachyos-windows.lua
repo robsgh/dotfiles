@@ -1,5 +1,4 @@
--- CachyOS window and layer rules. Loaded after the repo app rules so that
--- overlapping anonymous effects follow CachyOS preferences.
+-- CachyOS window and layer defaults, loaded before local app rules.
 -- The live CachyOS config currently sets its primary monitor to an empty
 -- selector. Change this if apps should target a specific output.
 local PRIMARY_MONITOR = ""

@@ -33,6 +33,7 @@ hl.bind(main_mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }), { r
 bind(main_mod .. " + F", "Toggle Window Floating", hl.dsp.window.float())
 bind(main_mod .. " + SHIFT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind("SUPER + SPACE", "Launch apps", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+bind("SUPER + PERIOD", "Emoji picker", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher /emo"))
 
 -- Notifications and session controls.
 bind("SUPER + SHIFT + COMMA", "Dismiss all notifications", hl.dsp.exec_cmd("noctalia msg notification-clear-active"))
@@ -42,7 +43,9 @@ bind("SUPER + CTRL + N", "Toggle nightlight", hl.dsp.exec_cmd("noctalia msg nigh
 bind("SUPER + CTRL + COMMA", "Toggle silencing notifications", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"))
 
 -- Captures.
-bind("PRINT", "Screenshot", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+bind("SUPER + SHIFT + code:12", "Screenshot fullscreen", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+bind("SUPER + SHIFT + code:13", "Screenshot region", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+bind("SUPER + SHIFT + code:14", "Screenshot fullscreen", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 bind("SUPER + PRINT", "Color picker", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"))
 
 bind("ALT + PRINT", "Screen recording", hl.dsp.exec_cmd("rob-screenrecord-menu"))

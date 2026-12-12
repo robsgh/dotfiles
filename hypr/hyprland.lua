@@ -12,6 +12,9 @@ require("looknfeel")
 require("autostart")
 require("tiling")
 
+-- Apply the CachyOS defaults before local app rules so local choices win.
+require("cachyos-windows")
+
 -- Keep this list explicit: Lua's require() does not expand globs.
 require("apps.browser")
 require("apps.discord")
@@ -25,9 +28,6 @@ require("apps.system")
 require("apps.terminals")
 require("apps.voxel-automation")
 require("apps.walker")
-
--- Apply CachyOS rules last so they take precedence for overlapping effects.
-require("cachyos-windows")
 
 hl.config({
     cursor = {

@@ -10,7 +10,7 @@ for workspace = 1, 10 do
     local key = "code:" .. keycode
 
     bind("SUPER + " .. key, "Switch to workspace " .. workspace, hl.dsp.focus({ workspace = workspace }))
-    bind("SUPER + SHIFT + " .. key, "Move window to workspace " .. workspace,
+    bind("ALT + SHIFT + " .. key, "Move window to workspace " .. workspace,
         hl.dsp.window.move({ workspace = workspace, follow = true }))
     bind("SUPER + SHIFT + ALT + " .. key, "Move window silently to workspace " .. workspace,
         hl.dsp.window.move({ workspace = workspace, follow = false }))

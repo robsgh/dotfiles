@@ -37,6 +37,10 @@ hl.config({
 		force_split = 2,
 	},
 
+	render = {
+		direct_scanout = 2,
+	},
+
 	misc = {
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
