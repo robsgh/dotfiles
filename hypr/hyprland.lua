@@ -34,3 +34,6 @@ hl.config({
         no_hardware_cursors = true,
     },
 })
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

@@ -1,24 +1,23 @@
 -- Application bindings.
 local terminal = "ghostty --gtk-single-instance=false"
-local browser = "rob-launch-browser"
+local browser = "chromium"
 local main_mod = "SUPER"
 
 local function bind(keys, description, dispatcher, flags)
-    flags = flags or {}
-    flags.description = description
-    hl.bind(keys, dispatcher, flags)
+	flags = flags or {}
+	flags.description = description
+	hl.bind(keys, dispatcher, flags)
 end
 
 bind(main_mod .. " + RETURN", "Terminal", hl.dsp.exec_cmd(terminal .. ' --working-directory="$(rob-terminal-cwd)"'))
 bind(main_mod .. " + E", "File manager", hl.dsp.exec_cmd('dolphin "$(rob-terminal-cwd)"'))
 bind(main_mod .. " + SHIFT + E", "File manager (default)", hl.dsp.exec_cmd("dolphin"))
 bind(main_mod .. " + O", "Browser", hl.dsp.exec_cmd(browser))
-bind(main_mod .. " + SHIFT + O", "Browser (private)", hl.dsp.exec_cmd(browser .. " --private"))
-bind(main_mod .. " + SHIFT + T", "Activity", hl.dsp.exec_cmd("rob-launch-tui btop"))
+bind(main_mod .. " + SHIFT + O", "Browser (private)", hl.dsp.exec_cmd(browser .. " --incognito"))
+bind(main_mod .. " + SHIFT + T", "Activity", hl.dsp.exec_cmd("~/.local/bin/rob-launch-tui btop"))
 
 bind(main_mod .. " + Q", "Close window", hl.dsp.window.close())
 bind(main_mod .. " + ESCAPE", "System menu", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
-bind(main_mod .. " + ALT + K", "Show key bindings", hl.dsp.exec_cmd("rob-keybindings"))
 
 -- Move focus with Super + vim keys.
 bind(main_mod .. " + H", "Move window focus left", hl.dsp.focus({ direction = "l" }))
@@ -42,12 +41,6 @@ bind("SUPER + CTRL + I", "Toggle idle inhibition", hl.dsp.exec_cmd("noctalia msg
 bind("SUPER + CTRL + N", "Toggle nightlight", hl.dsp.exec_cmd("noctalia msg nightlight-force-toggle"))
 bind("SUPER + CTRL + COMMA", "Toggle silencing notifications", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"))
 
--- Toggles.
-bind("SUPER + CTRL + Delete", "Toggle laptop display", hl.dsp.exec_cmd("rob-monitor-internal toggle"))
-bind("SUPER + CTRL + ALT + Delete", "Toggle laptop display mirroring", hl.dsp.exec_cmd("rob-monitor-internal-mirror toggle"))
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("rob-external-monitors && rob-monitor-internal off"), { locked = true })
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("rob-monitor-internal on"), { locked = true })
-
 -- Captures.
 bind("PRINT", "Screenshot", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 bind("SUPER + PRINT", "Color picker", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"))
@@ -69,26 +62,96 @@ bind("SUPER + X", "Universal cut", hl.dsp.exec_cmd("rob-clipboard-shortcut cut")
 bind("SUPER + CTRL + V", "Clipboard manager", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 
 -- Laptop multimedia keys (locked = works on lockscreen, repeating = hold to repeat).
-bind("XF86AudioRaiseVolume", "Volume up", hl.dsp.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
-bind("XF86AudioLowerVolume", "Volume down", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })
+bind(
+	"XF86AudioRaiseVolume",
+	"Volume up",
+	hl.dsp.exec_cmd("noctalia msg volume-up"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86AudioLowerVolume",
+	"Volume down",
+	hl.dsp.exec_cmd("noctalia msg volume-down"),
+	{ locked = true, repeating = true }
+)
 bind("XF86AudioMute", "Mute", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true, repeating = true })
-bind("XF86AudioMicMute", "Mute microphone", hl.dsp.exec_cmd("noctalia msg mic-mute"), { locked = true, repeating = true })
-bind("XF86MonBrightnessUp", "Brightness up", hl.dsp.exec_cmd("noctalia msg brightness-up"), { locked = true, repeating = true })
-bind("XF86MonBrightnessDown", "Brightness down", hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
-bind("SHIFT + XF86MonBrightnessUp", "Brightness maximum", hl.dsp.exec_cmd("noctalia msg brightness-set 100"), { locked = true, repeating = true })
-bind("SHIFT + XF86MonBrightnessDown", "Brightness minimum", hl.dsp.exec_cmd("noctalia msg brightness-set 1"), { locked = true, repeating = true })
-bind("XF86KbdBrightnessUp", "Keyboard brightness up", hl.dsp.exec_cmd("noctalia msg keyboard-backlight-up"), { locked = true, repeating = true })
-bind("XF86KbdBrightnessDown", "Keyboard brightness down", hl.dsp.exec_cmd("noctalia msg keyboard-backlight-down"), { locked = true, repeating = true })
-bind("XF86KbdLightOnOff", "Keyboard backlight cycle", hl.dsp.exec_cmd("noctalia msg keyboard-backlight-toggle"), { locked = true })
+bind(
+	"XF86AudioMicMute",
+	"Mute microphone",
+	hl.dsp.exec_cmd("noctalia msg mic-mute"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86MonBrightnessUp",
+	"Brightness up",
+	hl.dsp.exec_cmd("noctalia msg brightness-up"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86MonBrightnessDown",
+	"Brightness down",
+	hl.dsp.exec_cmd("noctalia msg brightness-down"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"SHIFT + XF86MonBrightnessUp",
+	"Brightness maximum",
+	hl.dsp.exec_cmd("noctalia msg brightness-set 100"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"SHIFT + XF86MonBrightnessDown",
+	"Brightness minimum",
+	hl.dsp.exec_cmd("noctalia msg brightness-set 1"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86KbdBrightnessUp",
+	"Keyboard brightness up",
+	hl.dsp.exec_cmd("noctalia msg keyboard-backlight-up"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86KbdBrightnessDown",
+	"Keyboard brightness down",
+	hl.dsp.exec_cmd("noctalia msg keyboard-backlight-down"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"XF86KbdLightOnOff",
+	"Keyboard backlight cycle",
+	hl.dsp.exec_cmd("noctalia msg keyboard-backlight-toggle"),
+	{ locked = true }
+)
 bind("XF86TouchpadToggle", "Toggle touchpad", hl.dsp.exec_cmd("rob-touchpad"), { locked = true })
 bind("XF86TouchpadOn", "Enable touchpad", hl.dsp.exec_cmd("rob-touchpad on"), { locked = true })
 bind("XF86TouchpadOff", "Disable touchpad", hl.dsp.exec_cmd("rob-touchpad off"), { locked = true })
 
 -- Precise 1% multimedia adjustments with Alt.
-bind("ALT + XF86AudioRaiseVolume", "Volume up precise", hl.dsp.exec_cmd("noctalia msg volume-up 1"), { locked = true, repeating = true })
-bind("ALT + XF86AudioLowerVolume", "Volume down precise", hl.dsp.exec_cmd("noctalia msg volume-down 1"), { locked = true, repeating = true })
-bind("ALT + XF86MonBrightnessUp", "Brightness up precise", hl.dsp.exec_cmd("noctalia msg brightness-up current 1"), { locked = true, repeating = true })
-bind("ALT + XF86MonBrightnessDown", "Brightness down precise", hl.dsp.exec_cmd("noctalia msg brightness-down current 1"), { locked = true, repeating = true })
+bind(
+	"ALT + XF86AudioRaiseVolume",
+	"Volume up precise",
+	hl.dsp.exec_cmd("noctalia msg volume-up 1"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"ALT + XF86AudioLowerVolume",
+	"Volume down precise",
+	hl.dsp.exec_cmd("noctalia msg volume-down 1"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"ALT + XF86MonBrightnessUp",
+	"Brightness up precise",
+	hl.dsp.exec_cmd("noctalia msg brightness-up current 1"),
+	{ locked = true, repeating = true }
+)
+bind(
+	"ALT + XF86MonBrightnessDown",
+	"Brightness down precise",
+	hl.dsp.exec_cmd("noctalia msg brightness-down current 1"),
+	{ locked = true, repeating = true }
+)
 
 -- Media controls.
 bind("XF86AudioNext", "Next track", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
