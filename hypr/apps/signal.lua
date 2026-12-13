@@ -1,1 +1,1 @@
-hl.window_rule({ match = { class = ".*signal.*" }, workspace = "5" })
+hl.window_rule({ match = { class = ".*signal.*" }, workspace = "8" })

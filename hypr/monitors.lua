@@ -7,7 +7,7 @@ hl.monitor({
 	mode = "2560x1440@164.96",
 	position = "0x0",
 	scale = 1,
-	vrr = 0,
+	vrr = 1,
 	-- cm = "hdr",
 	-- bitdepth = 10,
 	-- sdrbrightness = 2.0,
@@ -20,6 +20,7 @@ hl.monitor({
 	position = "auto-left",
 	scale = "auto",
 	transform = 1,
+	vrr = 3,
 })
 
 hl.monitor({
@@ -31,11 +32,11 @@ hl.monitor({
 
 -- Keep the numbered workspaces on their respective displays.
 for workspace = 1, 10 do
-    hl.workspace_rule({
-        workspace = tostring(workspace),
-        monitor = workspace <= 4 and "DP-1" or "DP-2",
-        default = workspace == 1 or workspace == 5,
-    })
+	hl.workspace_rule({
+		workspace = tostring(workspace),
+		monitor = workspace <= 4 and "DP-1" or "DP-2",
+		default = workspace == 1 or workspace == 5,
+	})
 end
 
 -- Examples:

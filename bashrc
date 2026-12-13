@@ -127,7 +127,7 @@ alias ee="e ~/.bashrc && source ~/.bashrc"
 alias eee="e ~/.config/nvim"
 alias cl="claude"
 alias clr="claude -r"
-alias cx="codex"
+alias cx="codex --no-daemon"
 
 # Git Shortcuts
 alias gita="git add"
