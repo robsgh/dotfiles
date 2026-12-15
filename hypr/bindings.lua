@@ -47,6 +47,7 @@ bind("SUPER + SHIFT + code:12", "Screenshot fullscreen", hl.dsp.exec_cmd("noctal
 bind("SUPER + SHIFT + code:13", "Screenshot region", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 bind("SUPER + SHIFT + code:14", "Screenshot fullscreen", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 bind("SUPER + PRINT", "Color picker", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"))
+bind("SUPER + CONTROL + SPACE", "Wallpaper next", hl.dsp.exec_cmd("noctalia msg wallpaper-next"))
 
 bind("ALT + PRINT", "Screen recording", hl.dsp.exec_cmd("rob-screenrecord-menu"))
 
