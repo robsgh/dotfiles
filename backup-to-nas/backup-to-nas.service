@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the latest home snapshot to the NAS
+
+[Service]
+Type=oneshot
+# Copy both units to ~/.config/systemd/user/ and edit these four values there.
+Environment=NAS_BASEPATH=/path/to/backups
+Environment=NAS_USER=your-nas-user
+Environment=NAS_HOST=nas.example.invalid
+Environment=SSH_KEY=%h/.ssh/your-backup-key
+ExecStart=%h/.local/bin/backup-to-nas

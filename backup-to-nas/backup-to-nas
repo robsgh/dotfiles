@@ -53,7 +53,7 @@ fi
 log "event=start snapshot=$SNAP_NUM dest=$NAS_BASE/$DATE"
 
 log "event=find_prev_snapshot"
-PREV=$(ssh -i "$SSH_KEY" $NAS_USER@$NAS_HOST "ls -d $NAS_BASE/????-??-??T??????Z 2>/dev/null | tail -1")
+PREV=$(ssh -i "$SSH_KEY" "$NAS_USER@$NAS_HOST" "ls -d $NAS_BASE/????-??-??T??????Z 2>/dev/null | tail -1")
 if [[ -z "$PREV" ]]; then
   log "event=no_prev_snapshot";
 else
@@ -115,7 +115,7 @@ run_rsync() {
   log "event=rsync_done dir=$SNAP/$entry"
 }
 export -f run_rsync log
-export PREV SNAP NAS_USER NAS_HOST NAS_BASE DATE HOME EXCLUDES
+export PREV SNAP NAS_USER NAS_HOST NAS_BASE DATE HOME EXCLUDES SSH_KEY
 
 # The snapshot contains one dir (the homedir). Split by its contents.
 INNER=$(find "$SNAP" -maxdepth 1 -mindepth 1 -type d ! -name '.snapshots' -printf '%f\n')

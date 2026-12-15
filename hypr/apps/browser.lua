@@ -2,6 +2,8 @@
 hl.window_rule({
     match = { class = "[cC]hromium" },
     tag = "+chromium-based-browser",
+    -- Keep fullscreen video from switching the display into HDR.
+    no_auto_hdr = true,
 })
 hl.window_rule({
     match = { class = "[fF]irefox" },

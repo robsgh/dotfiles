@@ -7,7 +7,7 @@ hl.monitor({
 	mode = "2560x1440@164.96",
 	position = "0x0",
 	scale = 1,
-	vrr = 1,
+	vrr = 0,
 	-- cm = "hdr",
 	-- bitdepth = 10,
 	-- sdrbrightness = 2.0,

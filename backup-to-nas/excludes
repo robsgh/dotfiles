@@ -80,3 +80,6 @@ dist/
 *.img
 
 go/
+
+# Epic Games
+Games/Fortnite/
